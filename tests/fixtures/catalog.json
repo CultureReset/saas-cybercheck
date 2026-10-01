@@ -1,0 +1,194 @@
+{
+  "apps": [
+    {
+      "id": "faq",
+      "version": "1.0.0",
+      "name": "FAQ",
+      "tagline": "Answer the questions before they are asked.",
+      "description": "A tidy list of questions and answers that expand when tapped. Cuts down the same five messages you answer every week.",
+      "icon": "\u2753",
+      "accent": "#3d6d8f",
+      "category": "content",
+      "author": {
+        "name": "Platform",
+        "handle": "platform"
+      },
+      "pricing": {
+        "model": "free",
+        "amountCents": 0
+      },
+      "permissions": [
+        "store_records",
+        "public_page",
+        "generate_qr"
+      ],
+      "settings": [],
+      "collections": {
+        "entries": {
+          "label": "Questions",
+          "labelSingular": "Question",
+          "fields": [
+            {
+              "key": "question",
+              "label": "Question",
+              "type": "text",
+              "required": true,
+              "maxLength": 160,
+              "ownerOnly": false
+            },
+            {
+              "key": "answer",
+              "label": "Answer",
+              "type": "longtext",
+              "required": true,
+              "maxLength": 1200,
+              "ownerOnly": false
+            },
+            {
+              "key": "visible",
+              "label": "Visible",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": true,
+              "ownerOnly": false
+            }
+          ],
+          "titleField": "question",
+          "sortable": true,
+          "publicRead": true,
+          "publicWrite": false
+        }
+      },
+      "publicSurface": {
+        "template": "faq",
+        "collection": "entries",
+        "heading": "Questions",
+        "defaultVariant": "accordion",
+        "bodyField": "answer"
+      }
+    },
+    {
+      "id": "qr-menu",
+      "version": "1.0.0",
+      "name": "QR Menu",
+      "tagline": "A live menu customers scan at the table.",
+      "description": "Keep your menu in one place and let customers scan a QR code to read it on their phone. Change a price and it changes everywhere instantly \u2014 no reprinting, no PDFs.",
+      "icon": "\ud83c\udf7d\ufe0f",
+      "accent": "#e2703a",
+      "category": "hospitality",
+      "author": {
+        "name": "Platform",
+        "handle": "platform"
+      },
+      "pricing": {
+        "model": "free",
+        "amountCents": 0
+      },
+      "permissions": [
+        "store_records",
+        "public_page",
+        "generate_qr"
+      ],
+      "settings": [
+        {
+          "key": "currency",
+          "label": "Currency symbol",
+          "type": "text",
+          "required": false,
+          "maxLength": 3,
+          "defaultValue": "$",
+          "ownerOnly": false
+        },
+        {
+          "key": "footer_note",
+          "label": "Footer note",
+          "type": "longtext",
+          "required": false,
+          "placeholder": "Allergies? Please tell your server.",
+          "maxLength": 300,
+          "ownerOnly": false
+        }
+      ],
+      "collections": {
+        "items": {
+          "label": "Menu items",
+          "labelSingular": "Menu item",
+          "fields": [
+            {
+              "key": "name",
+              "label": "Name",
+              "type": "text",
+              "required": true,
+              "maxLength": 120,
+              "ownerOnly": false
+            },
+            {
+              "key": "description",
+              "label": "Description",
+              "type": "longtext",
+              "required": false,
+              "maxLength": 400,
+              "ownerOnly": false
+            },
+            {
+              "key": "price",
+              "label": "Price",
+              "type": "money",
+              "required": true,
+              "min": 0,
+              "ownerOnly": false
+            },
+            {
+              "key": "section",
+              "label": "Section",
+              "type": "select",
+              "required": true,
+              "options": [
+                {
+                  "value": "starters",
+                  "label": "Starters"
+                },
+                {
+                  "value": "mains",
+                  "label": "Mains"
+                },
+                {
+                  "value": "sides",
+                  "label": "Sides"
+                },
+                {
+                  "value": "desserts",
+                  "label": "Desserts"
+                },
+                {
+                  "value": "drinks",
+                  "label": "Drinks"
+                }
+              ],
+              "ownerOnly": false
+            },
+            {
+              "key": "available",
+              "label": "Available",
+              "type": "boolean",
+              "required": false,
+              "defaultValue": true,
+              "ownerOnly": false
+            }
+          ],
+          "titleField": "name",
+          "subtitleField": "price",
+          "groupField": "section",
+          "sortable": true,
+          "publicRead": true,
+          "publicWrite": false
+        }
+      },
+      "publicSurface": {
+        "template": "catalog",
+        "collection": "items",
+        "heading": "Menu"
+      }
+    }
+  ]
+}
